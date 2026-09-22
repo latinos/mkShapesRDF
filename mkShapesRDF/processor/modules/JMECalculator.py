@@ -71,6 +71,8 @@ class JMECalculator(Module):
         if not self.isMC:
             self.do_JER = False
             self.store_variations = False
+            self.jes_unc = []
+
 
         self.runPeriods = None
 
