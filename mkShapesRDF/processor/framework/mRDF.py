@@ -447,7 +447,7 @@ class mRDF:
     #     """
     #     return self.df.Snapshot(*args, **kwargs)
     #
-    def Snapshot(self, treeName, fileName, columns, isNominal=True, *args, **kwargs):
+    def Snapshot(self, treeName, fileName, columns, isNominal=True, var_name='Nominal', *args, **kwargs):
         """
         Produce a Snapshot of the mRDF and return it
 
@@ -478,6 +478,8 @@ class mRDF:
             outFile = uproot.recreate(fileName, compression=uproot.LZMA(9))
             branches = columns.copy()
 
+            print(f'Working on {var_name}')
+            
             # Protection against cases in which we have a last chunk with too few events, since this may create instabilities and crashes
             print(f"I have {df.Count().GetValue()} events, meaning that I will need {nIterations} chunks of {chunksize} events")
             events_in_last_chunk = df.Count().GetValue() - (nIterations-1)*chunksize

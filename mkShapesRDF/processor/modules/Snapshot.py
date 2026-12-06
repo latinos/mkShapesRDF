@@ -303,10 +303,11 @@ class Snapshot(Module):
             opts.fOverwriteIfExists = True
             opts.fCompressionAlgorithm = ROOT.ROOT.RCompressionSetting.EAlgorithm.kLZMA
             opts.fCompressionLevel = 9
+            var_name = snapshot[0]
             values.append(
                 [
                     "snapshot",
-                    df.Snapshot("Events", snapshot[2], _cols, isNominal, opts),
+                    df.Snapshot("Events", snapshot[2], _cols, isNominal, var_name, opts),
                     snapshot[2:],
                 ]
             )
