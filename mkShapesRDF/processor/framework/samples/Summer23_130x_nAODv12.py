@@ -79,9 +79,10 @@ Samples['GluGluZH_Zto2Q_Hto2Wto2L2Nu_M125'] = {
 Samples['HWplusJ_HToWWTo2L2Nu_WToLNu_M125'] = {
     'nanoAOD' : '/WplusH_WtoLNu_Hto2Wto2L2Nu_M-125_TuneCP5_13p6TeV_powheg-minlo-jhugen-pythia8/Run3Summer23NanoAODv12-130X_mcRun3_2023_realistic_v15-v4/NANOAODSIM'
 }
-#Samples['HWplusJ_HToWWTo2L2Nu_WTo2Q_M125'] = {
-#    'nanoAOD' : ''
-#}
+
+Samples['HWplusJ_HToWWTo2L2Nu_WTo2Q_M125'] = {
+    'nanoAOD': '/WplusH_Wto2Q_Hto2Wto2L2Nu_M-125_TuneCP5_13p6TeV_powheg-minlo-jhugen-pythia8/Run3Summer23NanoAODv12-130X_mcRun3_2023_realistic_v15-v4/NANOAODSIM'
+}
 Samples['HWminusJ_HToWWTo2L2Nu_WToLNu_M125'] = {
     'nanoAOD' : '/WminusH_WtoLNu_Hto2Wto2L2Nu_M-125_TuneCP5_13p6TeV_powheg-minlo-jhugen-pythia8/Run3Summer23NanoAODv12-130X_mcRun3_2023_realistic_v15-v4/NANOAODSIM'
 }
