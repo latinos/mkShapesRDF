@@ -148,6 +148,34 @@ JetMakerCfg = {
             },
         },
     },
+    # 2026 data (runs 401624-403937). Same content as run period 3 of
+    # FullRunIIIv15, written out explicitly.
+    'Full2026v15': {
+        "JEC": "Summer24Prompt26_V1_MC",
+        "JEC_data": "Summer24Prompt26_V1_DATA",
+        "JER": "Summer24Prompt26_RunBD_JRV1_MC",
+        "jer_smear": frameworkPath + "/processor/data/jer_smear/jer_smear_run3.json.gz",
+        "jet": {
+            "vetomap": "/cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-26Prompt-Summer24-NanoAODv15/2026-07-15/jetvetomaps.json.gz",
+            "vetokey": "Summer24Prompt26_RunBCD_V1",
+            "jet_jerc": "/cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-26Prompt-Summer24-NanoAODv15/2026-07-15/jet_jerc.json.gz",
+            "jetId": {
+                "json": "/cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-26Prompt-Summer24-NanoAODv15/2026-07-15/jetid.json.gz",
+                "tight": "AK4PUPPI_Tight",
+                "tightleptonveto": "AK4PUPPI_TightLeptonVeto",
+            },
+        },
+        "fat_jet": {
+            "fatjet_jerc": "/cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-26Prompt-Summer24-NanoAODv15/2026-07-15/fatJet_jerc.json.gz",
+            "subjet_algorithm": "AK4PFPuppi",
+            "fatjetId": {
+                "json": "/cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-26Prompt-Summer24-NanoAODv15/2026-07-15/jetid.json.gz",
+                "tight": "AK8PUPPI_Tight",
+                "tightleptonveto": "AK8PUPPI_TightLeptonVeto",
+            },
+        },
+    },
+
 
     'FullRunIIIv15': {
         "1": {
