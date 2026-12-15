@@ -100,6 +100,18 @@ class Processor:
         """
         Utility function to get a dictionary to be passed to the proper function of ``SearchFiles``
 
+        Sample definitions supported (when no ``--inputFolder`` is given):
+
+        - public / DAS sample::
+
+            Samples['X'] = {'nanoAOD': '/dataset/.../NANOAODSIM', 'instance': 'prod/phys03'}  # instance optional
+
+        - private sample on EOS::
+
+            Samples['X'] = {'folder': '/eos/cms/store/...', 'filePrefix': 'step_0_'}  # filePrefix optional
+
+          all the ``<folder>/<filePrefix>*.root`` files are used.
+
         Parameters
         ----------
         sampleName : str
@@ -109,27 +121,35 @@ class Processor:
         -------
         dict
             Dictionary to be passed to the proper function of ``SearchFiles``
+            (``searchFiles`` if the dict contains ``folder``, ``searchFilesDAS`` otherwise)
         """
+        # Public samples ('nanoAOD') and private ones ('folder') are now
+        # told apart explicitly, instead of by catching a KeyError, and
+        # self.inputFolder is left alone: a private sample used to assign
+        # it, which made every later check read as "an input folder was
+        # given on the command line".
         if self.inputFolder == "":
-            # if no inputFolder is given -> DAS
-            try:
+            sample = self.Samples[sampleName]
+            if "nanoAOD" in sample:
+                # DAS
                 d = {
-                    "process": self.Samples[sampleName]["nanoAOD"],
-                    "instance": self.Samples[sampleName].get("instance", ""),
+                    "process": sample["nanoAOD"],
+                    "instance": sample.get("instance", ""),
                 }
-            except KeyError:
-               	d = {
-                    "process": sampleName,
-                    "folder": self.Samples[sampleName]["folder"],
-                    'isLatino': False
+                if self.redirector != "":
+                    d["redirector"] = self.redirector
+            elif "folder" in sample:
+                # private sample: all the .root files in the folder (optionally with a prefix)
+                # the default redirector of searchFiles (root://eoscms.cern.ch/) is used
+                d = {
+                    "folder": sample["folder"],
+                    "process": sample.get("filePrefix", ""),
+                    "isLatino": False,
                 }
-                if self.inputFolder != "":
-                     raise RuntimeError(f"When specifying the sample via an input folder for sample {sampleName}, you cannot, at the same time, set an inputFolder")
-                self.inputFolder = d['folder']
-            except KeyError:
-                raise KeyError(f"You need to specify either \"nanoAOD\" or \"folder\" keys for sample {sampleName}")
-            if self.redirector != "":
-                d["redirector"] = self.redirector
+            else:
+                raise KeyError(
+                    f'You need to specify either "nanoAOD" or "folder" keys for sample {sampleName}'
+                )
         else:
             d = {
                 "folder": self.inputFolder,
@@ -245,12 +265,15 @@ class Processor:
         elif "lxplus" in uname: site = 'cern'
 
         eosTmpPath = Sites[site]["eosTmpWorkDir"]
-        
+
         frameworkPath = getFrameworkPath() + "mkShapesRDF"
 
         self.fPy += "sampleName = 'RPLME_SAMPLENAME'\n"
 
         self.fPy += "_files = RPLME_FILES\n"
+        # The temporary input file name carries the sample name too, so
+        # two samples holding files with the same basename (step_0_1.root,
+        # as every private crab output does) cannot overwrite each other.
         self.fPy += dedent(
             """
         files = []
@@ -259,9 +282,9 @@ class Processor:
         for f in _files:
             filename = f.split('/')[-1]
             if eosTmpPath=='USEDAS':
-                filename = os.environ['TMPDIR'] + '/input__' + filename
+                filename = os.environ['TMPDIR'] + '/input__' + sampleName + '__' + filename
             else:
-                filename = eosTmpPath + getpass.getuser() + '/input__' + filename
+                filename = eosTmpPath + getpass.getuser() + '/input__' + sampleName + '__' + filename
             files.append(filename)
             proc = 0
             if "root://" in f:
@@ -277,7 +300,7 @@ class Processor:
                 sys.exit(1)\n
         """
         )
-        
+
         self.fPy += f"ROOT.gInterpreter.Declare('#include \"{frameworkPath}/include/headers.hh\"')\n"
 
         self.fPy += "df = mRDF()\n"
@@ -332,11 +355,11 @@ class Processor:
             # Remove the output file from local
             proc = subprocess.Popen(f"rm {outputFilename}", shell=True)
             proc.wait()
-            
+
         def sciNot(value):
             # scientific notation
             return "{:.3e}".format(value)
-        
+
         data = []
         reservedValuesNames = ["snapshot", "variables"]
         for val in values:
@@ -355,14 +378,19 @@ class Processor:
         print(tabulate(data, headers=["desc.", "value"]))
             """)
 
-        if self.inputFolder != "" and eosTmpPath!='USEDAS':
+        # The cleanup of the inputs copied into tmp is always written into
+        # the job script, but runs only when RPLME_CLEANINPUT is True: an
+        # inputFolder given on the command line, or a private sample with
+        # 'folder'. DAS samples behave exactly as before.
+        if eosTmpPath != 'USEDAS':
             self.fPy += dedent("""
-        for f in files:
-            print('Removing input file', f)
-            proc = subprocess.Popen(f"rm {f}", shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-            out, err = proc.communicate()
-            print(out.decode('utf-8'))
-            print(err.decode('utf-8'), file=sys.stderr)
+        if RPLME_CLEANINPUT:
+            for f in files:
+                print('Removing input file', f)
+                proc = subprocess.Popen(f"rm {f}", shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+                out, err = proc.communicate()
+                print(out.decode('utf-8'))
+                print(err.decode('utf-8'), file=sys.stderr)
             """)
 
         self.fPy += dedent("""
@@ -373,7 +401,7 @@ class Processor:
             print(f['Events'][branches[0]].array(entry_stop=10))
             f.close()
         """)
-        
+
         self.fPy = self.fPy.replace("RPLME_FW", frameworkPath)
         self.fPy = self.fPy.replace("RPLME_CMSSW", Productions[self.prodName]["cmssw"])
         if Productions[self.prodName]["isData"]:
@@ -386,9 +414,9 @@ class Processor:
         else:
             folderPathEos = self.inputFolder + "__"
             folderPathEos += Steps[self.step].get("outputFolder", self.step)
-            
+
         self.fPy = self.fPy.replace("RPLME_EOSPATH", folderPathEos)
-        
+
         allSamples = []
 
         samplesToProcess = self.Samples.keys()
@@ -414,11 +442,16 @@ class Processor:
 
         for sampleName in samplesToProcess:
             files_cfg = self.getFiles_cfg(sampleName)
+
+            # Which search function to call is decided by what the config
+            # holds ('folder' -> filesystem/xrootd, otherwise DAS), not by
+            # self.inputFolder, which a private sample no longer sets.
+            isPrivate = self.inputFolder == "" and "folder" in files_cfg
             files = []
-            if self.inputFolder == "":
-                files = self.searchFiles.searchFilesDAS(**files_cfg)
-            else:
+            if "folder" in files_cfg:
                 files = self.searchFiles.searchFiles(**files_cfg)
+            else:
+                files = self.searchFiles.searchFilesDAS(**files_cfg)
 
             if self.limitFiles!=-1:
                 files = files[: self.limitFiles]
@@ -432,10 +465,10 @@ class Processor:
             nParts = ceil(len(files) / self.maxFilesPerJob)
 
             sample_fPy = self.fPy.replace("RPLME_SAMPLENAME", sampleName)
-            if not Productions[self.prodName]["isData"]:
-                sample_fPy = sample_fPy.replace(
-                    "RPLME_XSDB", str({sampleName: xs_db[sampleName]})  # noqa F821
-                )
+            # Per sample: whether to delete the inputs copied into tmp.
+            sample_fPy = sample_fPy.replace(
+                "RPLME_CLEANINPUT", str(self.inputFolder != "" or isPrivate)
+            )
 
             if "RPLME_genEventSumw" in self.fPy:
                 import ROOT
@@ -444,8 +477,8 @@ class Processor:
                 ROOT.EnableImplicitMT()
                 #df = ROOT.RDataFrame("Runs", files)
                 #genEventSumw = df.Sum("genEventSumw").GetValue()
-                
-                genEventSumw = 0.0                
+
+                genEventSumw = 0.0
                 def computeSumW(myfiles, chunksize):
                     print("\n")
                     print("Try with chunksize " + str(chunksize))
@@ -456,7 +489,7 @@ class Processor:
                         if ((i+1) * chunksize >= len(files)):
                             files_tmp = myfiles[i * chunksize:]
                         else:
-                            files_tmp =	myfiles[i * chunksize : (i+1) * chunksize]
+                            files_tmp = myfiles[i * chunksize : (i+1) * chunksize]
 
                         df = ROOT.RDataFrame("Runs", files_tmp)
                         try:
@@ -464,10 +497,10 @@ class Processor:
                             del df
                         except:
                             print("\n")
-                            print("Exception: Cannot compute sumW for file or files. Try with lower chunksize.")                            
+                            print("Exception: Cannot compute sumW for file or files. Try with lower chunksize.")
                             del df
                             if (chunksize == 1):
-                                continue                            
+                                continue
                             print("\n")
                             print("----------------")
                             if round(chunksize/2)<20:
@@ -475,45 +508,13 @@ class Processor:
                             else:
                                 genEventSumw_tmp += computeSumW(files_tmp, round(chunksize/2))
                             print("----------------")
-                            
+
                     return genEventSumw_tmp
 
                 genEventSumw += computeSumW(files, len(files))
 
                 print(f"Finally computed sumW: {genEventSumw}")
-                
-                """
-                chunksize = 100
-                nIterations = max(ceil(len(files) / chunksize), 1)
-                for i in range(nIterations):
-                    print("Iteration: " + str(i))
-                    if (i+1) * chunksize > len(files):
-                        files_tmp = files[i * chunksize, -1]
-                    else:
-                        files_tmp = files[i * chunksize, (i+1) * chunksize]
-                        
-                    try:
-                        df = ROOT.RDataFrame("Runs", files_tmp)
-                        genEventSumw_tmp = df.Sum("genEventSumw").GetValue()
-                        genEventSumw += genEventSumw_tmp
-                    except:
-                        print("Cannot compute sumW for 100 files")
-                        print("\n")
-                        print("Try 10 by 10!!!!")
 
-                        chunksize2 = 10
-                        nIterations2 = max(ceil(len(files_tmp) / chunksize2), 1)
-                        for j in range(nIterations2):
-                            if (i+1) * chunksize > len(files_tmp): 
-                                files_tmp2 = files_tmp[i * chunksize, -1]
-                            else:
-                                files_tmp2 = files_tmp[i * chunksize, (i+1) * chunksize]
-
-                            try:
-                                df = ROOT.RDataFrame("Runs", files_tmp2)
-                                genEventSumw += df.Sum("genEventSumw").GetValue()
-                                
-                """
                 sample_fPy = sample_fPy.replace("RPLME_genEventSumw", str(genEventSumw))
 
             for part in range(nParts):
@@ -525,17 +526,16 @@ class Processor:
                     "nanoLatino_" + sampleName + "__part" + str(part) + ".root"
                 )
 
+                # For a private sample self.inputFolder stays "", so the
+                # output keeps the nanoLatino_<sample>__partN.root naming
+                # instead of reusing the input file name.
                 if self.inputFolder != "":
                     outputFilename = _files[0].split("/")[-1]
 
                 if eosTmpPath=="'USEDAS'":
-                    #if not os.path.exists(os.environ['TMPDIR']):
-                    #    os.mkdir(os.environ['TMPDIR'])
                     _fPy = _fPy.replace("RPLME_OUTPUTFILENAMETMP", "os.environ['TMPDIR']")
-                    # print(f"Using USEDAS")
                 else:
                     _fPy = _fPy.replace("RPLME_OUTPUTFILENAMETMP", eosTmpPath)
-                    # print(f"Using {eosTmpPath}")
                 _fPy = _fPy.replace("RPLME_OUTPUTFILENAME", outputFilename)
 
                 jobDirPart = jobDir + sampleName + "__part" + str(part) + "/"
@@ -550,20 +550,20 @@ class Processor:
             universe = vanilla
             executable = run.sh
             arguments = $(Folder)
-            
+
             should_transfer_files = YES
             transfer_input_files = $(Folder)/script.py
-            
+
             output = $(Folder)/out.txt
             error  = $(Folder)/err.txt
             log    = $(Folder)/log.txt
-            
+
             request_cpus   = 1
             request_memory = 12GB
             request_disk   = 10GB
             requirements = (OpSysAndVer =?= "AlmaLinux9")
             +JobFlavour = "nextweek"
-            
+
             queue 1 Folder in RPLME_ALLSAMPLES
             """
         )
@@ -576,25 +576,25 @@ class Processor:
 
                 executable = run.sh
                 arguments = $(Folder)
-                
+
                 should_transfer_files = YES
                 transfer_input_files = $(Folder)/script.py
-                
+
                 output = $(Folder)/out.txt
                 error  = $(Folder)/err.txt
                 log    = $(Folder)/log.txt
-                
+
                 request_cpus   = 1
                 request_memory = 8000
                 request_disk   = 10000000
                 +JobFlavour = "testmatch"
-                
+
                 accounting_group = cms.higgs
 
                 queue 1 Folder in RPLME_ALLSAMPLES
                 """
             )
-        
+
 
         fJdl = fJdl.replace("RPLME_ALLSAMPLES", " ".join(allSamples))
         with open(jobDir + "/submit.jdl", "w") as f:
