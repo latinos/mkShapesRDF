@@ -3,16 +3,14 @@ import os
 Sites = {
 
     'cern' : {
-        "eosTmpWorkDir": "'USEDAS'", ### Optional to redirect the input samples
-        "eosDir"       : "/eos/cms/store/group/phys_higgs/cmshww/amassiro/HWWNano/",
-        #"eosDir"       : "/eos/cms/store/group/phys_higgs/cmshww/calderon/HWWNano/",
-        #"eosDir"       : "/eos/user/s/sblancof/MC/",
+        "eosTmpWorkDir" : "'USEDAS'", ### Optional to redirect the input samples
+        "eosDir"        : "/eos/cms/store/group/phys_higgs/cmshww/amassiro/HWWNano/",
         "redirector"    : "root://cmsxrootd.fnal.gov/", # xrootd-cms.infn.it. # cmsxrootd.fnal.gov
     },
 
     'kit' : {
-        "eosTmpWorkDir": "'/tmp/'", # + os.getlogin() + "/'", ### Optional to redirect the input samples
-        "eosDir"       : "/ceph/ntrevisa/HWWNano/",
+        "eosTmpWorkDir" : "'/tmp/'", # + os.getlogin() + "/'", ### Optional to redirect the input samples
+        "eosDir"        : "/ceph/ntrevisa/HWWNano/",
         "redirector"    : "root://cmsxrootd.fnal.gov/", # xrootd-cms.infn.it. # cmsxrootd.fnal.gov
     }
 }
