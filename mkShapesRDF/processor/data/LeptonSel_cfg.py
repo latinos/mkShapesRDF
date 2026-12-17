@@ -1486,6 +1486,148 @@ ElectronWP = {
         },
         "ScaleAndSmearing" : "/cvmfs/cms-griddata.cern.ch/cat/metadata/EGM/Run3-25Prompt-Summer24-NanoAODv15/2026-06-26/electronSS_EtDependent.json.gz",
     },
+    # 2026 data (runs 401624-403937). Same content as run period 3 of
+    # FullRunIIIv15: the scale factors it selects for that period, re-keyed
+    # "1-1" because the era holds a single run period, and its
+    # ScaleAndSmearing file. Written out explicitly.
+    "Full2026v15": {
+        'VetoObjWP': {
+            'HLTsafe': {
+                'cuts': {
+                    'True': ['False'],
+                },
+            },
+        },
+        'FakeObjWP': {
+            'HLTsafe': {
+                'cuts': {
+                    'ROOT::RVecB (Electron_pt.size(), true)': ['ROOT::VecOps::abs(Electron_eta) < 2.5', 'Electron_cutBased >= 3', 'Electron_convVeto == 1'],
+                    'ROOT::VecOps::abs(Electron_eta)  <= 1.479': ['ROOT::VecOps::abs(Electron_dxy) < 0.05', 'ROOT::VecOps::abs(Electron_dz)  < 0.1'],
+                    'ROOT::VecOps::abs(Electron_eta)  > 1.479': ['Electron_sieie  < 0.03', 'ROOT::VecOps::abs(Electron_eInvMinusPInv) < 0.014', 'ROOT::VecOps::abs(Electron_dxy) < 0.1', 'ROOT::VecOps::abs(Electron_dz)  < 0.2'],
+                },
+            },
+        },
+        'TightObjWP': {
+            'wp90iso': {
+                'cuts': {
+                    'ROOT::RVecB (Electron_pt.size(), true)': ['ROOT::VecOps::abs(Electron_eta) < 2.5', 'Electron_mvaIso_WP90', 'Electron_convVeto'],
+                },
+                'tkSF': {
+                    '1-1': ['2025Prompt', 'Electron-ID-SF', '/cvmfs/cms-griddata.cern.ch/cat/metadata/EGM/Run3-25Prompt-Summer24-NanoAODv15/2026-06-26/electron.json.gz'],
+                },
+                'wpSF': {
+                    '1-1': ['2025Prompt', 'Electron-ID-SF', 'wp90iso', '/cvmfs/cms-griddata.cern.ch/cat/metadata/EGM/Run3-25Prompt-Summer24-NanoAODv15/2026-06-26/electron.json.gz'],
+                },
+            },
+            'testrecipes': {
+                'cuts': {
+                    'ROOT::RVecB (Electron_pt.size(), true)': ['Electron_pt>10'],
+                },
+                'wpSF': {
+                    '1-1': ['2025Prompt', 'Electron-ID-SF', 'wp80iso', '/cvmfs/cms-griddata.cern.ch/cat/metadata/EGM/Run3-25Prompt-Summer24-NanoAODv15/2026-06-26/electron.json.gz'],
+                },
+            },
+            'mvaWinter22V2Iso_WP90': {
+                'cuts': {
+                    'ROOT::RVecB (Electron_pt.size(), true)': ['ROOT::VecOps::abs(Electron_eta) < 2.5', 'Electron_mvaIso_WP90', 'Electron_convVeto', 'Electron_pfRelIso03_all < 0.06'],
+                    'ROOT::VecOps::abs(Electron_eta) <= 1.479': ['ROOT::VecOps::abs(Electron_dxy) < 0.05', 'ROOT::VecOps::abs(Electron_dz)  < 0.1'],
+                    'ROOT::VecOps::abs(Electron_eta) > 1.479': ['ROOT::VecOps::abs(Electron_dxy) < 0.1', 'ROOT::VecOps::abs(Electron_dz) <  0.2'],
+                },
+                'tkSF': {
+                    '1-1': ['2025Prompt', 'Electron-ID-SF', '/cvmfs/cms-griddata.cern.ch/cat/metadata/EGM/Run3-25Prompt-Summer24-NanoAODv15/2026-06-26/electron.json.gz'],
+                },
+                'wpSF': {
+                    '1-1': ['2025Prompt', 'Electron-ID-SF', 'wp90iso', '/cvmfs/cms-griddata.cern.ch/cat/metadata/EGM/Run3-25Prompt-Summer24-NanoAODv15/2026-06-26/electron.json.gz'],
+                },
+                'tthMvaSF': {
+                    '1-1': ['2024PromptCDE+Re-recoFGHI', 'Electron-ID-SF', 'passingMVA90_HWW', 'data/scale_factor/Full2024v15/electron.json'],
+                },
+            },
+            'mvaWinter22V2Iso_WP90_tthMVA_Run3': {
+                'cuts': {
+                    'ROOT::RVecB (Electron_pt.size(), true)': ['ROOT::VecOps::abs(Electron_eta) < 2.5', 'Electron_mvaIso_WP90', 'Electron_convVeto', 'Electron_pfRelIso03_all < 0.06', 'Electron_promptMVA > 0.90'],
+                    'ROOT::VecOps::abs(Electron_eta) <= 1.479': ['ROOT::VecOps::abs(Electron_dxy) < 0.05', 'ROOT::VecOps::abs(Electron_dz)  < 0.1'],
+                    'ROOT::VecOps::abs(Electron_eta) > 1.479': ['ROOT::VecOps::abs(Electron_dxy) < 0.1', 'ROOT::VecOps::abs(Electron_dz) <  0.2'],
+                },
+                'tkSF': {
+                    '1-1': ['2025Prompt', 'Electron-ID-SF', '/cvmfs/cms-griddata.cern.ch/cat/metadata/EGM/Run3-25Prompt-Summer24-NanoAODv15/2026-06-26/electron.json.gz'],
+                },
+                'wpSF': {
+                    '1-1': ['2025Prompt', 'Electron-ID-SF', 'wp90iso', '/cvmfs/cms-griddata.cern.ch/cat/metadata/EGM/Run3-25Prompt-Summer24-NanoAODv15/2026-06-26/electron.json.gz'],
+                },
+                'tthMvaSF': {
+                    '1-1': ['2024PromptCDE+Re-recoFGHI', 'Electron-ID-SF', 'cut_mvaWinter22V2Iso_WP90_tthMVA_Run3', 'data/scale_factor/Full2024v15/electron.json'],
+                },
+                'fakeW': 'data/fake_prompt_rates/Full2024v15/mvaWinter22V2Iso_WP90_tthMVA_Run3/',
+            },
+            'mvaWinter22V2Iso_WP90_tthMVA_HWW': {
+                'cuts': {
+                    'ROOT::RVecB (Electron_pt.size(), true)': ['ROOT::VecOps::abs(Electron_eta) < 2.5', 'Electron_mvaIso_WP90', 'Electron_convVeto', 'Electron_pfRelIso03_all < 0.06'],
+                    'ROOT::VecOps::abs(Electron_eta) <= 1.479': ['ROOT::VecOps::abs(Electron_dxy) < 0.05', 'ROOT::VecOps::abs(Electron_dz)  < 0.1'],
+                    'ROOT::VecOps::abs(Electron_eta) > 1.479': ['ROOT::VecOps::abs(Electron_dxy) < 0.1', 'ROOT::VecOps::abs(Electron_dz) <  0.2'],
+                    'Electron_pt <= 20.0': ['Electron_promptMVA > 0.35'],
+                    'Electron_pt > 20.0': ['Electron_promptMVA > 0.90'],
+                },
+                'tkSF': {
+                    '1-1': ['2025Prompt', 'Electron-ID-SF', '/cvmfs/cms-griddata.cern.ch/cat/metadata/EGM/Run3-25Prompt-Summer24-NanoAODv15/2026-06-26/electron.json.gz'],
+                },
+                'wpSF': {
+                    '1-1': ['2025Prompt', 'Electron-ID-SF', 'wp90iso', '/cvmfs/cms-griddata.cern.ch/cat/metadata/EGM/Run3-25Prompt-Summer24-NanoAODv15/2026-06-26/electron.json.gz'],
+                },
+                'tthMvaSF': {
+                    '1-1': ['2024PromptCDE+Re-recoFGHI', 'Electron-ID-SF', 'cut_mvaWinter22V2Iso_WP90_tthMVA_HWW', 'data/scale_factor/Full2024v15/electron.json'],
+                },
+                'fakeW': 'data/fake_prompt_rates/Full2024v15/mvaWinter22V2Iso_WP90_tthMVA_HWW/',
+            },
+            'cutBased_MediumID_tthMVA_Run3': {
+                'cuts': {
+                    'ROOT::RVecB (Electron_pt.size(), true)': ['ROOT::VecOps::abs(Electron_eta) < 2.5', 'Electron_cutBased >= 3', 'Electron_promptMVA > 0.90', 'Electron_convVeto'],
+                    'ROOT::VecOps::abs(Electron_eta) <= 1.479': ['ROOT::VecOps::abs(Electron_dxy) < 0.05', 'ROOT::VecOps::abs(Electron_dz)  < 0.1'],
+                    'ROOT::VecOps::abs(Electron_eta) > 1.479': ['ROOT::VecOps::abs(Electron_dxy) < 0.1', 'ROOT::VecOps::abs(Electron_dz) <  0.2'],
+                },
+                'tkSF': {
+                    '1-1': ['2025Prompt', 'Electron-ID-SF', '/cvmfs/cms-griddata.cern.ch/cat/metadata/EGM/Run3-25Prompt-Summer24-NanoAODv15/2026-06-26/electron.json.gz'],
+                },
+                'wpSF': {
+                    '1-1': ['2025Prompt', 'Electron-ID-SF', 'Medium', '/cvmfs/cms-griddata.cern.ch/cat/metadata/EGM/Run3-25Prompt-Summer24-NanoAODv15/2026-06-26/electron.json.gz'],
+                },
+                'tthMvaSF': {
+                    '1-1': ['2024PromptCDE+Re-recoFGHI', 'Electron-ID-SF', 'cut_MediumID_tthMVA_Run3', 'data/scale_factor/Full2024v15/electron.json'],
+                },
+            },
+            'cutBased_MediumID_tthMVA_HWW': {
+                'cuts': {
+                    'ROOT::RVecB (Electron_pt.size(), true)': ['ROOT::VecOps::abs(Electron_eta) < 2.5', 'Electron_cutBased >= 3', 'Electron_convVeto'],
+                    'ROOT::VecOps::abs(Electron_eta) <= 1.479': ['ROOT::VecOps::abs(Electron_dxy) < 0.05', 'ROOT::VecOps::abs(Electron_dz)  < 0.1'],
+                    'ROOT::VecOps::abs(Electron_eta) > 1.479': ['ROOT::VecOps::abs(Electron_dxy) < 0.1', 'ROOT::VecOps::abs(Electron_dz) <  0.2'],
+                    'Electron_pt <= 20.0': ['Electron_promptMVA > 0.35'],
+                    'Electron_pt > 20.0': ['Electron_promptMVA > 0.90'],
+                },
+                'tkSF': {
+                    '1-1': ['2025Prompt', 'Electron-ID-SF', '/cvmfs/cms-griddata.cern.ch/cat/metadata/EGM/Run3-25Prompt-Summer24-NanoAODv15/2026-06-26/electron.json.gz'],
+                },
+                'wpSF': {
+                    '1-1': ['2025Prompt', 'Electron-ID-SF', 'Medium', '/cvmfs/cms-griddata.cern.ch/cat/metadata/EGM/Run3-25Prompt-Summer24-NanoAODv15/2026-06-26/electron.json.gz'],
+                },
+                'tthMvaSF': {
+                    '1-1': ['2024PromptCDE+Re-recoFGHI', 'Electron-ID-SF', 'cut_MediumID_tthMVA_HWW', 'data/scale_factor/Full2024v15/electron.json'],
+                },
+            },
+            'cutBased_TightID_Run3': {
+                'cuts': {
+                    'ROOT::RVecB (Electron_pt.size(), true)': ['ROOT::VecOps::abs(Electron_eta) < 2.5', 'Electron_cutBased >= 4', 'Electron_convVeto'],
+                },
+                'tkSF': {
+                    '1-1': ['2025Prompt', 'Electron-ID-SF', '/cvmfs/cms-griddata.cern.ch/cat/metadata/EGM/Run3-25Prompt-Summer24-NanoAODv15/2026-06-26/electron.json.gz'],
+                },
+                'wpSF': {
+                    '1-1': ['2025Prompt', 'Electron-ID-SF', 'Tight', '/cvmfs/cms-griddata.cern.ch/cat/metadata/EGM/Run3-25Prompt-Summer24-NanoAODv15/2026-06-26/electron.json.gz'],
+                },
+            },
+        },
+        'ScaleAndSmearing': '/cvmfs/cms-griddata.cern.ch/cat/metadata/EGM/Run3-26Prompt-Summer24-NanoAODv15/2026-06-08/electronSS_EtDependent.json.gz',
+    },
+
     "FullRunIIIv15": { ### Copy from 2024 configuration. To be modified once dedicated scale factors available
         "VetoObjWP": {
             "HLTsafe": {
@@ -2889,6 +3031,121 @@ MuonWP = {
         },
         "ScaleAndSmearing" : "/cvmfs/cms-griddata.cern.ch/cat/metadata/MUO/Run3-25Prompt-Summer24-NanoAODv15/2026-10-27/muon_scalesmearing.json.gz",
     },    
+    # 2026 data (runs 401624-403937). Same content as run period 3 of
+    # FullRunIIIv15: the scale factors it selects for that period, re-keyed
+    # "1-1" because the era holds a single run period, and its
+    # ScaleAndSmearing file. Written out explicitly.
+    "Full2026v15": {
+        'VetoObjWP': {
+            'HLTsafe': {
+                'cuts': {
+                    'ROOT::RVecB (Muon_pt.size(), true)': ['ROOT::VecOps::abs(Muon_eta) < 2.4', 'Muon_pt > 10.0'],
+                },
+            },
+        },
+        'FakeObjWP': {
+            'HLTsafe': {
+                'cuts': {
+                    'ROOT::RVecB (Muon_pt.size(), true)': ['ROOT::VecOps::abs(Muon_eta) < 2.4', 'Muon_tightId', 'ROOT::VecOps::abs(Muon_dz) < 0.1', 'Muon_pfRelIso04_all < 0.4'],
+                    'Muon_pt <= 20.0': ['ROOT::VecOps::abs(Muon_dxy) < 0.01'],
+                    'Muon_pt > 20.0': ['ROOT::VecOps::abs(Muon_dxy) < 0.02'],
+                },
+            },
+        },
+        'TightObjWP': {
+            'cut_TightID_POG': {
+                'cuts': {
+                    'ROOT::RVecB (Muon_pt.size(), true)': ['ROOT::VecOps::abs(Muon_eta) < 2.4', 'Muon_tightId', 'Muon_pt > 15.0'],
+                },
+                'idSF': {
+                    '1-1': ['NUM_TightID_DEN_TrackerMuons', '/cvmfs/cms-griddata.cern.ch/cat/metadata/MUO/Run3-25Prompt-Summer24-NanoAODv15/2026-04-28/muon_Z.json.gz'],
+                },
+                'isoSF': {
+                    '1-1': ['NUM_TightPFIso_DEN_TightID', '/cvmfs/cms-griddata.cern.ch/cat/metadata/MUO/Run3-25Prompt-Summer24-NanoAODv15/2026-04-28/muon_Z.json.gz'],
+                },
+            },
+            'cut_Tight_HWW': {
+                'cuts': {
+                    'ROOT::RVecB (Muon_pt.size(), true)': ['ROOT::VecOps::abs(Muon_eta) < 2.4', 'Muon_tightId', 'ROOT::VecOps::abs(Muon_dz) < 0.1', 'Muon_pfIsoId >= 4'],
+                    'Muon_pt <= 20.0': ['ROOT::VecOps::abs(Muon_dxy) < 0.01'],
+                    'Muon_pt > 20.0': ['ROOT::VecOps::abs(Muon_dxy) < 0.02'],
+                },
+                'idSF': {
+                    '1-1': ['NUM_TightID_HWW_DEN_TrackerMuons', 'data/scale_factor/Full2024v15/muonSF_latinos_HWW.json'],
+                },
+                'isoSF': {
+                    '1-1': ['NUM_TightPFIso_DEN_TightID_HWW', 'data/scale_factor/Full2024v15/muonSF_latinos_HWW.json'],
+                },
+            },
+            'cut_TightID_pfIsoTight_HWW_tthmva_67': {
+                'cuts': {
+                    'ROOT::RVecB (Muon_pt.size(), true)': ['ROOT::VecOps::abs(Muon_eta) < 2.4', 'Muon_tightId', 'ROOT::VecOps::abs(Muon_dz) < 0.1', 'Muon_pfIsoId >= 4', 'Muon_promptMVA > 0.67'],
+                    'Muon_pt <= 20.0': ['ROOT::VecOps::abs(Muon_dxy) < 0.01'],
+                    'Muon_pt > 20.0': ['ROOT::VecOps::abs(Muon_dxy) < 0.02'],
+                },
+                'idSF': {
+                    '1-1': ['NUM_TightID_HWW_DEN_TrackerMuons', 'data/scale_factor/Full2024v15/muonSF_latinos_HWW.json'],
+                },
+                'isoSF': {
+                    '1-1': ['NUM_TightPFIso_DEN_TightID_HWW', 'data/scale_factor/Full2024v15/muonSF_latinos_HWW.json'],
+                },
+                'tthMvaSF': {
+                    '1-1': ['NUM_TightID_HWW_TightIso_tthMVA_DEN_TightPFIso', 'data/scale_factor/Full2024v15/muonSF_latinos_HWW.json'],
+                },
+            },
+            'cut_TightID_pfIsoLoose_HWW_tthmva_67': {
+                'cuts': {
+                    'ROOT::RVecB (Muon_pt.size(), true)': ['ROOT::VecOps::abs(Muon_eta) < 2.4', 'Muon_tightId', 'ROOT::VecOps::abs(Muon_dz) < 0.1', 'Muon_pfIsoId >= 2', 'Muon_promptMVA > 0.67'],
+                    'Muon_pt <= 20.0': ['ROOT::VecOps::abs(Muon_dxy) < 0.01'],
+                    'Muon_pt > 20.0': ['ROOT::VecOps::abs(Muon_dxy) < 0.02'],
+                },
+                'idSF': {
+                    '1-1': ['NUM_TightID_HWW_DEN_TrackerMuons', 'data/scale_factor/Full2024v15/muonSF_latinos_HWW.json'],
+                },
+                'isoSF': {
+                    '1-1': ['NUM_LoosePFIso_DEN_TightID_HWW', 'data/scale_factor/Full2024v15/muonSF_latinos_HWW.json'],
+                },
+                'tthMvaSF': {
+                    '1-1': ['NUM_TightID_HWW_LooseIso_tthMVA_DEN_LoosePFIso', 'data/scale_factor/Full2024v15/muonSF_latinos_HWW.json'],
+                },
+            },
+            'cut_TightID_pfIsoLoose_HWW_tthmva_HWW': {
+                'cuts': {
+                    'ROOT::RVecB (Muon_pt.size(), true)': ['ROOT::VecOps::abs(Muon_eta) < 2.4', 'Muon_tightId', 'ROOT::VecOps::abs(Muon_dz) < 0.1', 'Muon_pfIsoId >= 2'],
+                    'Muon_pt <= 20.0': ['ROOT::VecOps::abs(Muon_dxy) < 0.01', 'Muon_promptMVA > 0.20'],
+                    'Muon_pt > 20.0': ['ROOT::VecOps::abs(Muon_dxy) < 0.02', 'Muon_promptMVA > 0.67'],
+                },
+                'idSF': {
+                    '1-1': ['NUM_TightID_HWW_DEN_TrackerMuons', 'data/scale_factor/Full2024v15/muonSF_latinos_HWW.json'],
+                },
+                'isoSF': {
+                    '1-1': ['NUM_LoosePFIso_DEN_TightID_HWW', 'data/scale_factor/Full2024v15/muonSF_latinos_HWW.json'],
+                },
+                'tthMvaSF': {
+                    '1-1': ['NUM_TightID_HWW_LooseIso_tthMVA_HWW_DEN_LoosePFIso', 'data/scale_factor/Full2024v15/muonSF_latinos_HWW.json'],
+                },
+            },
+            'cut_TightID_pfIsoLoose_HWW_PNet': {
+                'cuts': {
+                    'ROOT::RVecB (Muon_pt.size(), true)': ['ROOT::VecOps::abs(Muon_eta) < 2.4', 'Muon_tightId', 'ROOT::VecOps::abs(Muon_dz) < 0.1', 'Muon_pfIsoId >= 2', '(Muon_pnScore_prompt + Muon_pnScore_tau) > 0.989'],
+                    'Muon_pt <= 20.0': ['ROOT::VecOps::abs(Muon_dxy) < 0.01'],
+                    'Muon_pt > 20.0': ['ROOT::VecOps::abs(Muon_dxy) < 0.02'],
+                },
+                'idSF': {
+                    '1-1': ['NUM_TightID_HWW_DEN_TrackerMuons', 'data/scale_factor/Full2024v15/muonSF_latinos_HWW.json'],
+                },
+                'isoSF': {
+                    '1-1': ['NUM_LoosePFIso_DEN_TightID_HWW', 'data/scale_factor/Full2024v15/muonSF_latinos_HWW.json'],
+                },
+                'tthMvaSF': {
+                    '1-1': ['NUM_TightID_HWW_LooseIso_PNet_DEN_LoosePFIso', 'data/scale_factor/Full2024v15/muonSF_latinos_HWW.json'],
+                },
+            },
+        },
+        'ScaleAndSmearing': '/cvmfs/cms-griddata.cern.ch/cat/metadata/MUO/Run3-25Prompt-Summer24-NanoAODv15/2026-04-28/muon_scalesmearing.json.gz',
+    },
+
+
     "FullRunIIIv15": {
         # ------------
         "VetoObjWP": {

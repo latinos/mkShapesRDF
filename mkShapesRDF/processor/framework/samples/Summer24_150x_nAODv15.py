@@ -182,6 +182,54 @@ Samples['WW'] = {
     'nanoAOD' :'/WW_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24NanoAODv15-150X_mcRun3_2024_realistic_v2-v2/NANOAODSIM'
 }
 
+###### SS WW 
+
+Samples['VBS_SSWW'] = {
+    'nanoAOD' :'/WpWpJJ-EWK-QCD_TuneCP5_13p6TeV_madgraph-pythia8/RunIII2024Summer24NanoAODv15-150X_mcRun3_2024_realistic_v2-v2/NANOAODSIM'
+}
+
+Samples['WpWp_EWK_PWG'] = {
+    'nanoAOD' :'/WpWpJJ-EWK_TuneCP5_13p6TeV-powheg-pythia8/RunIII2024Summer24NanoAODv15-150X_mcRun3_2024_realistic_v2-v2/NANOAODSIM'
+}
+
+Samples['WmWm_EWK_PWG'] = {
+    'nanoAOD' :'/WmWmJJ-EWK_TuneCP5_13p6TeV-powheg-pythia8/RunIII2024Summer24NanoAODv15-150X_mcRun3_2024_realistic_v2-v2/NANOAODSIM'
+}
+
+# ## LL
+# Samples['VBS_SSWW_LL'] = {
+#     'nanoAOD' :'/VBS-SSWW_PolarizationLL_TuneCP5_13p6TeV_madgraph-pythia8/Run3Summer23NanoAODv12-130X_mcRun3_2023_realistic_v15-v3/NANOAODSIM'
+# }
+
+
+# Privato (file su EOS)
+Samples['VBS_SSWW_WWCM_LL'] = {
+    'folder': '/eos/cms/store/group/phys_smp/ec/Latinos/HWWNano/Summer24_150x_nAODv15_Full2024v15/raw_VBS/VBS_SSWW_LL-nanoaod24/crab_VBS_SSWW_LL-nanoaod24',
+    'filePrefix': 'step_0_',
+}
+
+
+# ## TL
+# Samples['VBS_SSWW_TL'] = {
+#     'nanoAOD' :'/VBS-SSWW_PolarizationTL_TuneCP5_13p6TeV_madgraph-pythia8/Run3Summer23NanoAODv12-130X_mcRun3_2023_realistic_v15-v3/NANOAODSIM'
+# }
+
+Samples['VBS_SSWW_WWCM_TL'] = {
+    'folder': '/eos/cms/store/group/phys_smp/ec/Latinos/HWWNano/Summer24_150x_nAODv15_Full2024v15/raw_VBS/VBS_SSWW_TL-nanoaod24/crab_VBS_SSWW_TL-nanoaod24',
+    'filePrefix': 'step_0_',
+}
+
+# ## TT
+# Samples['VBS_SSWW_TT'] = {
+#     'nanoAOD' :'/VBS-SSWW_PolarizationTT_TuneCP5_13p6TeV_madgraph-pythia8/Run3Summer23NanoAODv12-130X_mcRun3_2023_realistic_v15-v3/NANOAODSIM'
+# }
+
+Samples['VBS_SSWW_WWCM_TT'] = {
+    'folder': '/eos/cms/store/group/phys_smp/ec/Latinos/HWWNano/Summer24_150x_nAODv15_Full2024v15/raw_VBS/VBS_SSWW_TT-nanoaod24/crab_VBS_SSWW_TT-nanoaod24',
+    'filePrefix': 'step_0_',
+}
+
+
 ##### VH
 
 Samples['WminusH-HtoBB_WToLNu'] = {
@@ -651,8 +699,84 @@ Samples['ZH_H0PHggf05_ToWWTo2L2Nu'] = {'nanoAOD' :'/ZH0PHggf05ph0-Hto2W_Fil-2L_P
 Samples['ZH_H0Mggf05_ToWWTo2L2Nu']  = {'nanoAOD' :'/ZH0Mggf05ph0-Hto2W_Fil-2L_Par-M-125_TuneCP5_13p6TeV_jhugen-pythia8/RunIII2024Summer24NanoAODv15-150X_mcRun3_2024_realistic_v2-v2/NANOAODSIM'}
 
 
+### added for SSWW
+##### SS WW + 2 jets (EW, QCD, interference)
+Samples['WpWpJJ_EWK_noTop'] = {
+    'nanoAOD' : '/WWto2L2Nu-2Jets-SS-noTop-EWK_TuneCP5_13p6TeV_madgraph-pythia8/RunIII2024Summer24NanoAODv15-150X_mcRun3_2024_realistic_v2-v2/NANOAODSIM'
+}
+Samples['WpWpJJ_QCD_noTop'] = {
+    'nanoAOD' : '/WWto2L2Nu-2Jets-SS-noTop-QCD_TuneCP5_13p6TeV_madgraph-pythia8/RunIII2024Summer24NanoAODv15-150X_mcRun3_2024_realistic_v2-v2/NANOAODSIM'
+}
+Samples['WpWpJJ_Interference'] = {
+    'nanoAOD' : '/SSWWJJ-Interference_TuneCP5_13p6TeV_madgraph-pythia8/RunIII2024Summer24NanoAODv15-150X_mcRun3_2024_realistic_v2-v2/NANOAODSIM'
+}
 
+##### tVx
+Samples['TTWW'] = {
+    'nanoAOD' : '/TTWW_TuneCP5_13p6TeV_madgraph-pythia8/RunIII2024Summer24NanoAODv15-150X_mcRun3_2024_realistic_v2-v2/NANOAODSIM'
+}
+Samples['TTZZ'] = {
+    'nanoAOD' : '/TTZZ_TuneCP5_13p6TeV_madgraph-pythia8/RunIII2024Summer24NanoAODv15-150X_mcRun3_2024_realistic_v2-v2/NANOAODSIM'
+}
 
+##### WZ + 2 jets
+Samples['WZJJ_EWK'] = {
+    'nanoAOD' : '/WZTo3LNu-2Jets-EWK_TuneCP5_13p6TeV_madgraph-madspin-pythia8/RunIII2024Summer24NanoAODv15-150X_mcRun3_2024_realistic_v2-v2/NANOAODSIM'
+}
+Samples['WZJJ_QCD'] = {
+    'nanoAOD' : '/WZTo3LNu-2Jets-QCD_TuneCP5_13p6TeV_madgraph-madspin-pythia8/RunIII2024Summer24NanoAODv15-150X_mcRun3_2024_realistic_v2-v2/NANOAODSIM'
+}
+Samples['WZ2J_QCD'] = {
+    'nanoAOD' : '/WZJJto3LNu-QCD_TuneCP5_13p6TeV_madgraph-pythia8/RunIII2024Summer24NanoAODv15-150X_mcRun3_2024_realistic_v2-v2/NANOAODSIM'
+}
+Samples['WZJJ_Interference'] = {
+    'nanoAOD' : '/VBSWZ-Interference_TuneCP5_13p6TeV_madgraph-pythia8/RunIII2024Summer24NanoAODv15-150X_mcRun3_2024_realistic_v2-v2/NANOAODSIM'
+}
 
+##### ZZ + 2 jets
+Samples['ZZJJTo4L_EWK'] = {
+    'nanoAOD' : '/ZZto4L-2Jets-EW_TuneCP5_13p6TeV_madgraph-pythia8/RunIII2024Summer24NanoAODv15-150X_mcRun3_2024_realistic_v2-v2/NANOAODSIM'
+}
+Samples['ZZJJTo4L_QCD'] = {
+    'nanoAOD' : '/ZZTo4L-2Jets-QCD_TuneCP5_13p6TeV_madgraph-pythia8/RunIII2024Summer24NanoAODv15-150X_mcRun3_2024_realistic_v2-v2/NANOAODSIM'
+}
+Samples['ZZJJTo2L2Nu_EWK'] = {
+    'nanoAOD' : '/ZZto2L2Nu-2Jets-EWK_TuneCP5_13p6TeV_madgraph-pythia8/RunIII2024Summer24NanoAODv15-150X_mcRun3_2024_realistic_v2-v2/NANOAODSIM'
+}
+Samples['ZZJJTo2L2Nu_QCD'] = {
+    'nanoAOD' : '/ZZto2L2Nu-2Jets-QCD_TuneCP5_13p6TeV_madgraph-pythia8/RunIII2024Summer24NanoAODv15-150X_mcRun3_2024_realistic_v2-v2/NANOAODSIM'
+}
 
+##### gg -> ZZ
+Samples['GluGluToZZTo4e'] = {
+    'nanoAOD' : '/GluGlutoContinto2Zto4E_TuneCP5_13p6TeV_mcfm-pythia8/RunIII2024Summer24NanoAODv15-150X_mcRun3_2024_realistic_v2-v2/NANOAODSIM'
+}
+Samples['GluGluToZZTo4mu'] = {
+    'nanoAOD' : '/GluGlutoContinto2Zto4Mu_TuneCP5_13p6TeV_mcfm-pythia8/RunIII2024Summer24NanoAODv15-150X_mcRun3_2024_realistic_v2-v2/NANOAODSIM'
+}
+Samples['GluGluToZZTo4tau'] = {
+    'nanoAOD' : '/GluGlutoContinto2Zto4Tau_TuneCP5_13p6TeV_mcfm-pythia8/RunIII2024Summer24NanoAODv15-150X_mcRun3_2024_realistic_v2-v2/NANOAODSIM'
+}
+Samples['GluGluToZZTo2e2mu'] = {
+    'nanoAOD' : '/GluGluToContinto2Zto2E2Mu_TuneCP5_13p6TeV_mcfm701-pythia8/RunIII2024Summer24NanoAODv15-150X_mcRun3_2024_realistic_v2-v2/NANOAODSIM'
+}
+Samples['GluGluToZZTo2e2tau'] = {
+    'nanoAOD' : '/GluGluToContinto2Zto2E2Tau_TuneCP5_13p6TeV_mcfm701-pythia8/RunIII2024Summer24NanoAODv15-150X_mcRun3_2024_realistic_v2-v2/NANOAODSIM'
+}
+Samples['GluGluToZZTo2mu2tau'] = {
+    'nanoAOD' : '/GluGluToContinto2Zto2Mu2Tau_TuneCP5_13p6TeV_mcfm701-pythia8/RunIII2024Summer24NanoAODv15-150X_mcRun3_2024_realistic_v2-v2/NANOAODSIM'
+}
+
+##### WW double parton scattering
+Samples['WW_DPS'] = {
+    'nanoAOD' : '/WW-DPS_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24NanoAODv15-150X_mcRun3_2024_realistic_v2-v2/NANOAODSIM'
+}
+
+##### Higgs
+Samples['VBFHToZZTo4L_M125'] = {
+    'nanoAOD' : '/VBFHto2Zto4L_Par-M-125_TuneCP5_13p6TeV_powheg-jhugen-pythia8/RunIII2024Summer24NanoAODv15-150X_mcRun3_2024_realistic_v2-v2/NANOAODSIM'
+}
+Samples['GluGluHToTauTau_M125'] = {
+    'nanoAOD' : '/GluGluHto2Tau_Par-M-125_TuneCP5_13p6TeV_powhegMINNLO-pythia8/RunIII2024Summer24NanoAODv15-150X_mcRun3_2024_realistic_v2-v2/NANOAODSIM'
+}
 

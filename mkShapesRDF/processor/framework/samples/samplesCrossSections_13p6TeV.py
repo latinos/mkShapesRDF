@@ -115,6 +115,17 @@ xs_db["ggWW_TL"]      = ["xsec=0.0087", "kfact=1.000", "ref=X"] ## 0.08195
 xs_db["WWG"]        = ["xsec=0.3959", "kfact=1.0", "ref=G"]      # inclusive WWγ
 xs_db["WWGtoLNu2QG"] = ["xsec=0.359", "kfact=1.0", "ref=G"]      # lν qq γ final state
 
+### SS WW
+xs_db['VBS_SSWW']           = ["xsec=0.05891", "kfact=1.0", "ref=I"] #inclusive in polarization
+# xs_db['WpWp_EWK_PWG']       = ["xsec=", "kfact=1.0", "ref=I"] #inclusive in polarization, only ++ charge
+# xs_db['WmWm_EWK_PWG']       = ["xsec=", "kfact=1.0", "ref=I"] #inclusive in polarization, only -- charge
+xs_db['VBS_SSWW_LL']        = ["xsec=0.002183", "kfact=1.0", "ref=I"]
+xs_db['VBS_SSWW_WWCM_LL']   = ["xsec=0.003213", "kfact=1.0", "ref=I"]
+xs_db['VBS_SSWW_TL']        = ["xsec=0.01150", "kfact=1.0", "ref=I"]
+xs_db['VBS_SSWW_WWCM_TL']   = ["xsec=0.009951", "kfact=1.0", "ref=I"]
+xs_db['VBS_SSWW_TT']        = ["xsec=0.01762", "kfact=1.0", "ref=I"]
+xs_db['VBS_SSWW_WWCM_TT']   = ["xsec=0.01813", "kfact=1.0", "ref=I"]
+
 ### Top
 xs_db["TTTo2L2Nu"]                    = ["xsec=98.036", "kfact=1.000", "ref=C"] # 923.6 * (3*0.1086) * (3*0.1086)
 xs_db["TTTo2L2Nu_TuneCP5Up"]          = ["xsec=98.036", "kfact=1.000", "ref=C"]
@@ -573,6 +584,50 @@ xs_db['TBDMsimpSpin0_s_mphi-600'] = ["xsec=0.002736", "kfact=1.000", "ref=I"]
 xs_db['TBDMsimpSpin0_s_mphi-700'] = ["xsec=0.001496", "kfact=1.000", "ref=I"]
 xs_db['TBDMsimpSpin0_s_mphi-800'] = ["xsec=0.0008878", "kfact=1.000", "ref=I"]
 xs_db['TBDMsimpSpin0_s_mphi-1000'] = ["xsec=0.0003546", "kfact=1.000", "ref=I"]
+
+
+## SSWW 
+##### added for SSWW (Summer22)
+# ref=G -> GenXsecAnalyzer
+# ref=A -> MATRIX sigma LO_gg 13.6 TeV (same as ggWW)
+# ref=X -> production xs (AN, 13.6 TeV) x BR (YR4)
+
+##### SS WW + 2 jets
+xs_db['WpWpJJ_EWK_noTop']     = ["xsec=0.02953",  "kfact=1.000", "ref=G"]
+xs_db['WpWpJJ_QCD_noTop']     = ["xsec=0.02798",  "kfact=1.000", "ref=G"]
+xs_db['WpWpJJ_Interference']  = ["xsec=0.003410", "kfact=1.000", "ref=G"]
+
+##### tVx
+xs_db['TTWW']                 = ["xsec=0.008164", "kfact=1.000", "ref=G"]
+xs_db['TTZZ']                 = ["xsec=0.001561", "kfact=1.000", "ref=G"]
+
+##### WZ + 2 jets
+xs_db['WZJJ_EWK']             = ["xsec=0.04289",  "kfact=1.000", "ref=G"]   # AN: 0.0301
+xs_db['WZJJ_QCD']             = ["xsec=0.4959",   "kfact=1.000", "ref=G"]   # AN: 0.3471
+xs_db['WZ2J_QCD']             = ["xsec=0.4962",   "kfact=1.000", "ref=G"]   # AN: 0.3471
+xs_db['WZJJ_Interference']    = ["xsec=0.04809",  "kfact=1.000", "ref=G"]
+
+##### ZZ + 2 jets
+xs_db['ZZJJTo4L_EWK']         = ["xsec=0.001142", "kfact=1.000", "ref=G"]
+xs_db['ZZJJTo4L_QCD']         = ["xsec=0.02030",  "kfact=1.000", "ref=G"]
+xs_db['ZZJJTo2L2Nu_EWK']      = ["xsec=0.005172", "kfact=1.000", "ref=G"]
+xs_db['ZZJJTo2L2Nu_QCD']      = ["xsec=0.09118",  "kfact=1.000", "ref=G"]
+
+##### gg -> ZZ
+xs_db['GluGluToZZTo2e2mu']    = ["xsec=0.0273",   "kfact=1.000", "ref=A"]
+xs_db['GluGluToZZTo2e2tau']   = ["xsec=0.0273",   "kfact=1.000", "ref=A"]
+xs_db['GluGluToZZTo2mu2tau']  = ["xsec=0.0273",   "kfact=1.000", "ref=A"]
+xs_db['GluGluToZZTo4e']       = ["xsec=0.0076",   "kfact=1.000", "ref=A"]
+xs_db['GluGluToZZTo4mu']      = ["xsec=0.0076",   "kfact=1.000", "ref=A"]
+xs_db['GluGluToZZTo4tau']     = ["xsec=0.0076",   "kfact=1.000", "ref=A"]
+
+##### WW double parton scattering
+xs_db['WW_DPS']               = ["xsec=2.124",    "kfact=1.000", "ref=G"]
+
+##### Higgs
+xs_db['VBFHToZZTo4L_M125']    = ["xsec=0.001099", "kfact=1.000", "ref=X"]   # 4.078 x 0.02641 x 0.10099^2
+xs_db['GluGluHToTauTau_M125'] = ["xsec=3.268",    "kfact=1.000", "ref=X"]   # 52.23 x 0.06256
+
 
 # THIS IS OLD, AND COMES FROM RUN 2 UL!!
 #

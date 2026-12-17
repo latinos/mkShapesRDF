@@ -249,6 +249,48 @@ Samples['WpWmJJ_EWK_noTop_CMWW_pol_TT'] = {
 }
 
 
+###### SS WW 
+
+Samples['VBS_SSWW'] = {
+    'nanoAOD' :'/WpWpJJ_EWK-QCD_TuneCP5_13p6TeV_madgraph-pythia8/Run3Summer23BPixNanoAODv12-130X_mcRun3_2023_realistic_postBPix_v6-v2/NANOAODSIM'
+}
+
+Samples['WpWp_EWK_PWG'] = {
+    'nanoAOD' :'/WpWpJJ-EWK_TuneCP5_13p6TeV-powheg-pythia8/Run3Summer23BPixNanoAODv12-130X_mcRun3_2023_realistic_postBPix_v6-v2/NANOAODSIM'
+}
+
+Samples['WmWm_EWK_PWG'] = {
+    'nanoAOD' :'/WmWmJJ-EWK_TuneCP5_13p6TeV-powheg-pythia8/Run3Summer23BPixNanoAODv12-130X_mcRun3_2023_realistic_postBPix_v6-v2/NANOAODSIM'
+}
+
+## LL
+Samples['VBS_SSWW_LL'] = {
+    'nanoAOD' :'/VBS-SSWW_PolarizationLL_TuneCP5_13p6TeV_madgraph-pythia8/Run3Summer23BPixNanoAODv12-130X_mcRun3_2023_realistic_postBPix_v6-v2/NANOAODSIM'
+}
+
+Samples['VBS_SSWW_WWCM_LL'] = {
+    'nanoAOD' :'/VBS-SSWW_PolarizationLL_WWCM_TuneCP5_13p6TeV_madgraph-pythia8/Run3Summer23BPixNanoAODv12-130X_mcRun3_2023_realistic_postBPix_v6-v2/NANOAODSIM'
+}
+
+## TL
+Samples['VBS_SSWW_TL'] = {
+    'nanoAOD' :'/VBS-SSWW_PolarizationTL_TuneCP5_13p6TeV_madgraph-pythia8/Run3Summer23BPixNanoAODv12-130X_mcRun3_2023_realistic_postBPix_v6-v2/NANOAODSIM'
+}
+
+Samples['VBS_SSWW_WWCM_TL'] = {
+    'nanoAOD' :'/VBS-SSWW_PolarizationTL_WWCM_TuneCP5_13p6TeV_madgraph-pythia8/Run3Summer23BPixNanoAODv12-130X_mcRun3_2023_realistic_postBPix_v6-v2/NANOAODSIM'
+}
+
+## TT
+Samples['VBS_SSWW_TT'] = {
+    'nanoAOD' :'/VBS-SSWW_PolarizationTT_TuneCP5_13p6TeV_madgraph-pythia8/Run3Summer23BPixNanoAODv12-130X_mcRun3_2023_realistic_postBPix_v6-v2/NANOAODSIM'
+}
+
+Samples['VBS_SSWW_WWCM_TT'] = {
+    'nanoAOD' :'/VBS-SSWW_PolarizationTT_WWCM_TuneCP5_13p6TeV_madgraph-pythia8/Run3Summer23BPixNanoAODv12-130X_mcRun3_2023_realistic_postBPix_v6-v2/NANOAODSIM'
+}
+
+
 ##### VH
 
 Samples['WminusH-HtoBB_WToLNu'] = {
@@ -628,4 +670,84 @@ for phi in mPhi:
 #### Analysis recipes ####
 Samples['TTTo2L2Nu_10k_nano'] = {
     'folder': '/eos/cms/store/group/cat/datasets/recipes/2023_Summer23BPix/'
+}
+
+
+### added for SSWW
+
+##### SS WW + 2 jets (EW, QCD, interference)
+Samples['WpWpJJ_EWK_noTop'] = {
+    'nanoAOD' : '/WWto2L2Nu-2Jets_SS_noTop_EW_TuneCP5_13p6TeV_madgraph-pythia8/Run3Summer23BPixNanoAODv12-130X_mcRun3_2023_realistic_postBPix_v6-v2/NANOAODSIM'
+}
+Samples['WpWpJJ_QCD_noTop'] = {
+    'nanoAOD' : '/WWto2L2Nu-2Jets_SS_noTop_QCD_TuneCP5_13p6TeV_madgraph-pythia8/Run3Summer23BPixNanoAODv12-130X_mcRun3_2023_realistic_postBPix_v6-v2/NANOAODSIM'
+}
+Samples['WpWpJJ_Interference'] = {
+    'nanoAOD' : '/SSWWJJ_Interference_TuneCP5_13p6TeV_madgraph-pythia8/Run3Summer23BPixNanoAODv12-130X_mcRun3_2023_realistic_postBPix_v6-v2/NANOAODSIM'
+}
+
+##### tVx
+Samples['TTWW'] = {
+    'nanoAOD' : '/TTWW_TuneCP5_13p6TeV_madgraph-madspin-pythia8/Run3Summer23BPixNanoAODv12-130X_mcRun3_2023_realistic_postBPix_v6-v2/NANOAODSIM'
+}
+Samples['TTZZ'] = {
+    'nanoAOD' : '/TTZZ_TuneCP5_13p6TeV_madgraph-madspin-pythia8/Run3Summer23BPixNanoAODv12-130X_mcRun3_2023_realistic_postBPix_v6-v2/NANOAODSIM'
+}
+
+##### WZ + 2 jets
+Samples['WZJJ_EWK'] = {
+    'nanoAOD' : '/WZto3LNu-2Jets_EW_TuneCP5_13p6TeV_madgraph-madspin-pythia8/Run3Summer23BPixNanoAODv12-130X_mcRun3_2023_realistic_postBPix_v6-v2/NANOAODSIM'
+}
+Samples['WZJJ_QCD'] = {
+    'nanoAOD' : '/WZto3LNu-2Jets_QCD_TuneCP5_13p6TeV_madgraph-madspin-pythia8/Run3Summer23BPixNanoAODv12-130X_mcRun3_2023_realistic_postBPix_v6-v2/NANOAODSIM'
+}
+Samples['WZJJ_Interference'] = {
+    'nanoAOD' : '/VBSWZ-Interference_TuneCP5_13p6TeV_madgraph-pythia8/Run3Summer23BPixNanoAODv12-130X_mcRun3_2023_realistic_postBPix_v6-v2/NANOAODSIM'
+}
+
+##### ZZ + 2 jets
+Samples['ZZJJTo4L_EWK'] = {
+    'nanoAOD' : '/ZZto4L-2Jets_EW_TuneCP5_13p6TeV_madgraph-pythia8/Run3Summer23BPixNanoAODv12-130X_mcRun3_2023_realistic_postBPix_v6-v2/NANOAODSIM'
+}
+Samples['ZZJJTo4L_QCD'] = {
+    'nanoAOD' : '/ZZto4L-2Jets_QCD_TuneCP5_13p6TeV_madgraph-pythia8/Run3Summer23BPixNanoAODv12-130X_mcRun3_2023_realistic_postBPix_v6-v2/NANOAODSIM'
+}
+Samples['ZZJJTo2L2Nu_EWK'] = {
+    'nanoAOD' : '/ZZto2L2Nu-2Jets_EW_TuneCP5_13p6TeV_madgraph-pythia8/Run3Summer23BPixNanoAODv12-130X_mcRun3_2023_realistic_postBPix_v6-v2/NANOAODSIM'
+}
+Samples['ZZJJTo2L2Nu_QCD'] = {
+    'nanoAOD' : '/ZZto2L2Nu-2Jets_QCD_TuneCP5_13p6TeV_madgraph-pythia8/Run3Summer23BPixNanoAODv12-130X_mcRun3_2023_realistic_postBPix_v6-v2/NANOAODSIM'
+}
+
+##### gg -> ZZ
+Samples['GluGluToZZTo4e'] = {
+    'nanoAOD' : '/GluGlutoContinto2Zto4E_TuneCP5_13p6TeV_mcfm701-pythia8/Run3Summer23BPixNanoAODv12-130X_mcRun3_2023_realistic_postBPix_v6-v2/NANOAODSIM'
+}
+Samples['GluGluToZZTo4mu'] = {
+    'nanoAOD' : '/GluGlutoContinto2Zto4Mu_TuneCP5_13p6TeV_mcfm701-pythia8/Run3Summer23BPixNanoAODv12-130X_mcRun3_2023_realistic_postBPix_v6-v2/NANOAODSIM'
+}
+Samples['GluGluToZZTo4tau'] = {
+    'nanoAOD' : '/GluGlutoContinto2Zto4Tau_TuneCP5_13p6TeV_mcfm701-pythia8/Run3Summer23BPixNanoAODv12-130X_mcRun3_2023_realistic_postBPix_v6-v2/NANOAODSIM'
+}
+Samples['GluGluToZZTo2e2mu'] = {
+    'nanoAOD' : '/GluGluToContinto2Zto2E2Mu_TuneCP5_13p6TeV_mcfm701-pythia8/Run3Summer23BPixNanoAODv12-130X_mcRun3_2023_realistic_postBPix_v6-v2/NANOAODSIM'
+}
+Samples['GluGluToZZTo2e2tau'] = {
+    'nanoAOD' : '/GluGlutoContinto2Zto2E2Tau_TuneCP5_13p6TeV_mcfm701-pythia8/Run3Summer23BPixNanoAODv12-130X_mcRun3_2023_realistic_postBPix_v6-v2/NANOAODSIM'
+}
+Samples['GluGluToZZTo2mu2tau'] = {
+    'nanoAOD' : '/GluGlutoContinto2Zto2Mu2Tau_TuneCP5_13p6TeV_mcfm701-pythia8/Run3Summer23BPixNanoAODv12-130X_mcRun3_2023_realistic_postBPix_v6-v2/NANOAODSIM'
+}
+
+##### WW double parton scattering
+Samples['WW_DPS'] = {
+    'nanoAOD' : '/WW_DoubleScattering_TuneCP5_13p6TeV_pythia8/Run3Summer23BPixNanoAODv12-130X_mcRun3_2023_realistic_postBPix_v6-v2/NANOAODSIM'
+}
+
+##### Higgs
+Samples['VBFHToZZTo4L_M125'] = {
+    'nanoAOD' : '/VBFHto2Zto4L_M-125_TuneCP5_13p6TeV_powheg-jhugen-pythia8/Run3Summer23BPixNanoAODv12-130X_mcRun3_2023_realistic_postBPix_v6-v2/NANOAODSIM'
+}
+Samples['GluGluHToTauTau_M125'] = {
+    'nanoAOD' : '/GluGluHto2Tau_M-125_TuneCP5_13p6TeV_amcatnloFXFX-pythia8/Run3Summer23BPixNanoAODv12-130X_mcRun3_2023_realistic_postBPix_v6-v2/NANOAODSIM'
 }
