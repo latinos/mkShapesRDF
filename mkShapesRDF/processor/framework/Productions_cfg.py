@@ -95,67 +95,67 @@ Productions = {
         "cmssw": "Full2024v15",
         "year": "2024",
     },
-        "Run2025_PromptCDEFG_nAODv15_Full2025v15": {
+        "Run2025_PromptCDEFG_nAODv15_FullRunIIIv15": {
         "isData": True,
         "jsonFile": "/processor/data/certification/Cert_Collisions2025_391658_398903_Golden.json",
         "samples": "../framework/samples/Run2025_PromptCDEFG_nAODv15.py",
-        "cmssw": "Full2025v15",
+        "cmssw": "FullRunIIIv15",
         "year": "2025",
     },
 
-        "Run2025_PromptCDEFG_nAODv15_Full2025v15_EGamma": {
+        "Run2025_PromptCDEFG_nAODv15_FullRunIIIv15_EGamma": {
         "isData": True,
         "jsonFile": "/processor/data/certification/Cert_Collisions2025_391658_398903_Golden.json",
         "samples": "../framework/samples/Run2025_PromptCDEFG_nAODv15_EGamma.py",
-        "cmssw": "Full2025v15",
+        "cmssw": "FullRunIIIv15",
         "year": "2025",
     },
 
-        "Run2025_PromptCDEFG_nAODv15_Full2025v15_Muon": {
+        "Run2025_PromptCDEFG_nAODv15_FullRunIIIv15_Muon": {
         "isData": True,
         "jsonFile": "/processor/data/certification/Cert_Collisions2025_391658_398903_Golden.json",
         "samples": "../framework/samples/Run2025_PromptCDEFG_nAODv15_Muon.py",
-        "cmssw": "Full2025v15",
+        "cmssw": "FullRunIIIv15",
         "year": "2025",
     },
 
-        "Run2025_PromptCDEFG_nAODv15_Full2025v15_MuonEG": {
+        "Run2025_PromptCDEFG_nAODv15_FullRunIIIv15_MuonEG": {
         "isData": True,
         "jsonFile": "/processor/data/certification/Cert_Collisions2025_391658_398903_Golden.json",
         "samples": "../framework/samples/Run2025_PromptCDEFG_nAODv15_MuonEG.py",
-        "cmssw": "Full2025v15",
+        "cmssw": "FullRunIIIv15",
         "year": "2025",
     },
 
-        "Run2026_PromptBD_nAODv15_Full2026v15": {
+        "Run2026_PromptBD_nAODv15_FullRunIIIv15": {
         "isData": True,
         "jsonFile": "/processor/data/certification/Cert_Collisions2026_401624_403937_golden.json",
         "samples": "../framework/samples/Run2026_PromptBD_nAODv15.py",
-        "cmssw": "Full2026v15",
+        "cmssw": "FullRunIIIv15",
         "year": "2026",
     },
 
-        "Run2026_PromptBD_nAODv15_Full2026v15_EGamma": {
+        "Run2026_PromptBD_nAODv15_FullRunIIIv15_EGamma": {
         "isData": True,
         "jsonFile": "/processor/data/certification/Cert_Collisions2026_401624_403937_golden.json",
         "samples": "../framework/samples/Run2026_PromptBD_nAODv15_EGamma.py",
-        "cmssw": "Full2026v15",
+        "cmssw": "FullRunIIIv15",
         "year": "2026",
     },
 
-        "Run2026_PromptBD_nAODv15_Full2026v15_Muon": {
+        "Run2026_PromptBD_nAODv15_FullRunIIIv15_Muon": {
         "isData": True,
         "jsonFile": "/processor/data/certification/Cert_Collisions2026_401624_403937_golden.json",
         "samples": "../framework/samples/Run2026_PromptBD_nAODv15_Muon.py",
-        "cmssw": "Full2026v15",
+        "cmssw": "FullRunIIIv15",
         "year": "2026",
     },
 
-        "Run2026_PromptBD_nAODv15_Full2026v15_MuonEG": {
+        "Run2026_PromptBD_nAODv15_FullRunIIIv15_MuonEG": {
         "isData": True,
         "jsonFile": "/processor/data/certification/Cert_Collisions2026_401624_403937_golden.json",
         "samples": "../framework/samples/Run2026_PromptBD_nAODv15_MuonEG.py",
-        "cmssw": "Full2026v15",
+        "cmssw": "FullRunIIIv15",
         "year": "2026",
     },
 
