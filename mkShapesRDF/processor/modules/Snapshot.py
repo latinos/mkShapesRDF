@@ -291,6 +291,7 @@ class Snapshot(Module):
         if self.includeVariations and not self.splitVariations and self.storeNominals:
             self.StoreNominalsAndVariations(df)
 
+        var_current_number = 0
         for snapshot in self.snapshots:
             if "nominal" in snapshot[0]:
                 isNominal = True
@@ -303,10 +304,19 @@ class Snapshot(Module):
             opts.fOverwriteIfExists = True
             opts.fCompressionAlgorithm = ROOT.ROOT.RCompressionSetting.EAlgorithm.kLZMA
             opts.fCompressionLevel = 9
+            var_name = snapshot[0]
+            var_current_number = var_current_number + 1
+            var_total_number = len(self.snapshots)
+            var_info = [
+                var_name,
+                var_current_number,
+                var_total_number,
+            ]
+            
             values.append(
                 [
                     "snapshot",
-                    df.Snapshot("Events", snapshot[2], _cols, isNominal, opts),
+                    df.Snapshot("Events", snapshot[2], _cols, var_info, isNominal, opts),
                     snapshot[2:],
                 ]
             )
