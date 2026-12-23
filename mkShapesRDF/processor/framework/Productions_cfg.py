@@ -99,7 +99,7 @@ Productions = {
         "isData": True,
         "jsonFile": "/processor/data/certification/Cert_Collisions2025_391658_398903_Golden.json",
         "samples": "../framework/samples/Run2025_PromptCDEFG_nAODv15.py",
-        "cmssw": "Full2025v15",
+        "cmssw": "FullRunIIIv15",
         "year": "2025",
     },
 
@@ -107,7 +107,7 @@ Productions = {
         "isData": True,
         "jsonFile": "/processor/data/certification/Cert_Collisions2025_391658_398903_Golden.json",
         "samples": "../framework/samples/Run2025_PromptCDEFG_nAODv15_EGamma.py",
-        "cmssw": "Full2025v15",
+        "cmssw": "FullRunIIIv15",
         "year": "2025",
     },
 
@@ -115,7 +115,7 @@ Productions = {
         "isData": True,
         "jsonFile": "/processor/data/certification/Cert_Collisions2025_391658_398903_Golden.json",
         "samples": "../framework/samples/Run2025_PromptCDEFG_nAODv15_Muon.py",
-        "cmssw": "Full2025v15",
+        "cmssw": "FullRunIIIv15",
         "year": "2025",
     },
 
@@ -123,7 +123,7 @@ Productions = {
         "isData": True,
         "jsonFile": "/processor/data/certification/Cert_Collisions2025_391658_398903_Golden.json",
         "samples": "../framework/samples/Run2025_PromptCDEFG_nAODv15_MuonEG.py",
-        "cmssw": "Full2025v15",
+        "cmssw": "FullRunIIIv15",
         "year": "2025",
     },
 
@@ -131,7 +131,7 @@ Productions = {
         "isData": True,
         "jsonFile": "/processor/data/certification/Cert_Collisions2026_401624_403937_golden.json",
         "samples": "../framework/samples/Run2026_PromptBD_nAODv15.py",
-        "cmssw": "Full2026v15",
+        "cmssw": "FullRunIIIv15",
         "year": "2026",
     },
 
@@ -139,7 +139,7 @@ Productions = {
         "isData": True,
         "jsonFile": "/processor/data/certification/Cert_Collisions2026_401624_403937_golden.json",
         "samples": "../framework/samples/Run2026_PromptBD_nAODv15_EGamma.py",
-        "cmssw": "Full2026v15",
+        "cmssw": "FullRunIIIv15",
         "year": "2026",
     },
 
@@ -147,7 +147,7 @@ Productions = {
         "isData": True,
         "jsonFile": "/processor/data/certification/Cert_Collisions2026_401624_403937_golden.json",
         "samples": "../framework/samples/Run2026_PromptBD_nAODv15_Muon.py",
-        "cmssw": "Full2026v15",
+        "cmssw": "FullRunIIIv15",
         "year": "2026",
     },
 
@@ -155,7 +155,7 @@ Productions = {
         "isData": True,
         "jsonFile": "/processor/data/certification/Cert_Collisions2026_401624_403937_golden.json",
         "samples": "../framework/samples/Run2026_PromptBD_nAODv15_MuonEG.py",
-        "cmssw": "Full2026v15",
+        "cmssw": "FullRunIIIv15",
         "year": "2026",
     },
 
