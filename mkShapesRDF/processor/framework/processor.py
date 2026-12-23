@@ -465,6 +465,10 @@ class Processor:
             nParts = ceil(len(files) / self.maxFilesPerJob)
 
             sample_fPy = self.fPy.replace("RPLME_SAMPLENAME", sampleName)
+            if not Productions[self.prodName]["isData"]:
+                sample_fPy = sample_fPy.replace(
+                    "RPLME_XSDB", str({sampleName: xs_db[sampleName]})  # noqa F821
+                )
             # Per sample: whether to delete the inputs copied into tmp.
             sample_fPy = sample_fPy.replace(
                 "RPLME_CLEANINPUT", str(self.inputFolder != "" or isPrivate)
