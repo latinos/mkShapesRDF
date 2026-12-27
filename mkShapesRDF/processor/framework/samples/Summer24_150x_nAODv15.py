@@ -496,6 +496,37 @@ Samples['WtoLNu-4Jets_MLNu-120_HT-2500'] = {
     'nanoAOD' : '/WtoLNu-4Jets_Bin-HT-2500-MLNu-120_TuneCP5_13p6TeV_madgraphMLM-pythia8/RunIII2024Summer24NanoAODv15-150X_mcRun3_2024_realistic_v2-v2/NANOAODSIM'
 }
 
+#### QCD
+
+# Mu Enriched
+Samples['QCD_Bin-PT-15to20_Fil-MuEnriched']    = { 'nanoAOD' : '/QCD_Bin-PT-15to20_Fil-MuEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24NanoAODv15-150X_mcRun3_2024_realistic_v2-v2/NANOAODSIM'}
+Samples['QCD_Bin-PT-20to30_Fil-MuEnriched']    = { 'nanoAOD' : '/QCD_Bin-PT-20to30_Fil-MuEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24NanoAODv15-150X_mcRun3_2024_realistic_v2-v2/NANOAODSIM'}
+Samples['QCD_Bin-PT-30to50_Fil-MuEnriched']    = { 'nanoAOD' : '/QCD_Bin-PT-30to50_Fil-MuEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24NanoAODv15-150X_mcRun3_2024_realistic_v2-v2/NANOAODSIM'}
+Samples['QCD_Bin-PT-50to80_Fil-MuEnriched']    = { 'nanoAOD' : '/QCD_Bin-PT-50to80_Fil-MuEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24NanoAODv15-150X_mcRun3_2024_realistic_v2-v2/NANOAODSIM'}
+Samples['QCD_Bin-PT-80to120_Fil-MuEnriched']   = { 'nanoAOD' : '/QCD_Bin-PT-80to120_Fil-MuEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24NanoAODv15-150X_mcRun3_2024_realistic_v2-v2/NANOAODSIM'}
+Samples['QCD_Bin-PT-120to170_Fil-MuEnriched']  = { 'nanoAOD' : '/QCD_Bin-PT-120to170_Fil-MuEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24NanoAODv15-150X_mcRun3_2024_realistic_v2-v2/NANOAODSIM'}
+Samples['QCD_Bin-PT-170to300_Fil-MuEnriched']  = { 'nanoAOD' : '/QCD_Bin-PT-170to300_Fil-MuEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24NanoAODv15-150X_mcRun3_2024_realistic_v2-v2/NANOAODSIM'}
+Samples['QCD_Bin-PT-300to470_Fil-MuEnriched']  = { 'nanoAOD' : '/QCD_Bin-PT-300to470_Fil-MuEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24NanoAODv15-150X_mcRun3_2024_realistic_v2-v2/NANOAODSIM'}
+Samples['QCD_Bin-PT-470to600_Fil-MuEnriched']  = { 'nanoAOD' : '/QCD_Bin-PT-470to600_Fil-MuEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24NanoAODv15-150X_mcRun3_2024_realistic_v2-v2/NANOAODSIM'}
+Samples['QCD_Bin-PT-600to800_Fil-MuEnriched']  = { 'nanoAOD' : '/QCD_Bin-PT-600to800_Fil-MuEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24NanoAODv15-150X_mcRun3_2024_realistic_v2-v2/NANOAODSIM'}
+Samples['QCD_Bin-PT-800to1000_Fil-MuEnriched'] = { 'nanoAOD' : '/QCD_Bin-PT-800to1000_Fil-MuEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24NanoAODv15-150X_mcRun3_2024_realistic_v2-v2/NANOAODSIM'}
+Samples['QCD_Bin-PT-1000_Fil-MuEnriched']      = { 'nanoAOD' : '/QCD_Bin-PT-1000_Fil-MuEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24NanoAODv15-150X_mcRun3_2024_realistic_v2-v2/NANOAODSIM'}
+
+# E-M Enriched --> emu or (e or mu) ?
+Samples['QCD_Bin-PT-15to20_Fil-EMEnriched']    = { 'nanoAOD' : '/QCD_Bin-PT-15to20_Fil-EMEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24NanoAODv15-150X_mcRun3_2024_realistic_v2-v2/NANOAODSIM'}
+Samples['QCD_Bin-PT-20to30_Fil-EMEnriched']    = { 'nanoAOD' : '/QCD_Bin-PT-20to30_Fil-EMEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24NanoAODv15-150X_mcRun3_2024_realistic_v2-v2/NANOAODSIM'}
+Samples['QCD_Bin-PT-30to50_Fil-EMEnriched']    = { 'nanoAOD' : '/QCD_Bin-PT-30to50_Fil-EMEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24NanoAODv15-150X_mcRun3_2024_realistic_v2-v2/NANOAODSIM'}
+Samples['QCD_Bin-PT-50to80_Fil-EMEnriched']    = { 'nanoAOD' : '/QCD_Bin-PT-50to80_Fil-EMEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24NanoAODv15-150X_mcRun3_2024_realistic_v2-v2/NANOAODSIM'}
+Samples['QCD_Bin-PT-80to120_Fil-EMEnriched']   = { 'nanoAOD' : '/QCD_Bin-PT-80to120_Fil-EMEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24NanoAODv15-150X_mcRun3_2024_realistic_v2-v2/NANOAODSIM'}
+Samples['QCD_Bin-PT-120to170_Fil-EMEnriched']  = { 'nanoAOD' : '/QCD_Bin-PT-120to170_Fil-EMEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24NanoAODv15-150X_mcRun3_2024_realistic_v2-v2/NANOAODSIM'}
+Samples['QCD_Bin-PT-170to300_Fil-EMEnriched']  = { 'nanoAOD' : '/QCD_Bin-PT-170to300_Fil-EMEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24NanoAODv15-150X_mcRun3_2024_realistic_v2-v2/NANOAODSIM'}
+Samples['QCD_Bin-PT-300to470_Fil-EMEnriched']  = { 'nanoAOD' : '/QCD_Bin-PT-300to470_Fil-EMEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24NanoAODv15-150X_mcRun3_2024_realistic_v2-v2/NANOAODSIM'}
+Samples['QCD_Bin-PT-470to600_Fil-EMEnriched']  = { 'nanoAOD' : '/QCD_Bin-PT-470to600_Fil-EMEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24NanoAODv15-150X_mcRun3_2024_realistic_v2-v2/NANOAODSIM'}
+Samples['QCD_Bin-PT-600to800_Fil-EMEnriched']  = { 'nanoAOD' : '/QCD_Bin-PT-600to800_Fil-EMEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24NanoAODv15-150X_mcRun3_2024_realistic_v2-v2/NANOAODSIM'}
+Samples['QCD_Bin-PT-800to1000_Fil-EMEnriched'] = { 'nanoAOD' : '/QCD_Bin-PT-800to1000_Fil-EMEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24NanoAODv15-150X_mcRun3_2024_realistic_v2-v2/NANOAODSIM'}
+Samples['QCD_Bin-PT-1000_Fil-EMEnriched']      = { 'nanoAOD' : '/QCD_Bin-PT-1000_Fil-EMEnriched_TuneCP5_13p6TeV_pythia8/RunIII2024Summer24NanoAODv15-150X_mcRun3_2024_realistic_v2-v2/NANOAODSIM'}
+
+
 #### DY 
 
 ## DY -> ee
